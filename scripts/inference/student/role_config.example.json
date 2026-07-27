@@ -1,0 +1,28 @@
+{
+  "orchestrator": {
+    "api_key": "EMPTY",
+    "base_url": "http://127.0.0.1:9001/v1",
+    "model_name": "DataOrchestra-Orchestrator-V5",
+    "max_concurrent": 256,
+    "sampling": {"temperature": 0.0, "top_p": 1.0}
+  },
+  "noise_pruning": {
+    "api_key": "EMPTY",
+    "base_url": "http://127.0.0.1:9002/v1",
+    "model_name": "DataOrchestra-NP-0.6B",
+    "max_concurrent": 256,
+    "sampling": {"temperature": 0.0, "top_p": 1.0}
+  },
+  "surface_rectification": {
+    "api_key": "EMPTY",
+    "base_url": "http://127.0.0.1:9003/v1",
+    "model_name": "Qwen3-4B",
+    "max_concurrent": 256
+  },
+  "pedagogical_augmentation": {
+    "api_key": "EMPTY",
+    "base_url": "http://127.0.0.1:9003/v1",
+    "model_name": "Qwen3-4B",
+    "max_concurrent": 256
+  }
+}

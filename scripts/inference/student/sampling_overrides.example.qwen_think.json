@@ -1,0 +1,38 @@
+{
+  "orchestrator": {
+    "sampling": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "presence_penalty": 0.0
+    }
+  },
+  "noise_pruning": {
+    "sampling": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "presence_penalty": 0.0
+    }
+  },
+  "surface_rectification": {
+    "sampling": {
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "repetition_penalty": 1.0,
+      "enable_thinking": true
+    }
+  },
+  "pedagogical_augmentation": {
+    "sampling": {
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "repetition_penalty": 1.0,
+      "enable_thinking": true
+    }
+  }
+}
