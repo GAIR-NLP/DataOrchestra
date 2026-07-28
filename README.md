@@ -1,7 +1,7 @@
 # DataOrchestra: Learning to Orchestrate Per-Example Curation of Pretraining Data
 
 <p align="left">
-📄 <a href="https://arxiv.org/abs/XXXX.XXXXX" target="_blank">Paper</a> &nbsp; | &nbsp; 🤗 <a href="https://huggingface.co/GAIR/DataOrchestra" target="_blank">Orchestrator Model</a> &nbsp; | &nbsp; 🤗 <a href="https://huggingface.co/GAIR/NP-0.6B" target="_blank">NP Model</a> &nbsp; 
+📄 <a href="https://arxiv.org/abs/2607.24717" target="_blank">Paper</a> &nbsp; | &nbsp; 🤗 <a href="https://huggingface.co/DataOrchestra/Orchestrator" target="_blank">Orchestrator Model</a> &nbsp; | &nbsp; 🤗 <a href="https://huggingface.co/DataOrchestra/NP-0.6B" target="_blank">NP Model</a> &nbsp; 
 </p>
 
 This repository holds the open-source code for the paper **DataOrchestra: Learning to Orchestrate Per-Example Curation of Pretraining Data**. It releases the full framework: the pipeline that builds the orchestrator's training data, the scripts that run the orchestrator together with its downstream tool models, and all the prompts used at every stage.
@@ -93,13 +93,13 @@ The framework uses the following models (all served locally through `serve_unit.
 | Role | Model | Note |
 | --- | --- | --- |
 | Teacher / Verifier | `Qwen3-235B-A22B-Instruct-2507` | coarse plan + NP/SR/rewrite verification |
-| Orchestrator | fine-tuned `Qwen3-1.7B-Base` | the model this repo trains and deploys — released at [`GAIR/DataOrchestra`](https://huggingface.co/GAIR/DataOrchestra) |
-| NP tool | fine-tuned `Qwen3-0.6B-Base` | whole-line noise pruning (ProX-style) — released at [`GAIR/NP-0.6B`](https://huggingface.co/GAIR/NP-0.6B) |
+| Orchestrator | fine-tuned `Qwen3-1.7B-Base` | the model this repo trains and deploys — released at [`DataOrchestra/Orchestrator`](https://huggingface.co/DataOrchestra/Orchestrator) |
+| NP tool | fine-tuned `Qwen3-0.6B-Base` | whole-line noise pruning (ProX-style) — released at [`DataOrchestra/NP-0.6B`](https://huggingface.co/DataOrchestra/NP-0.6B) |
 | SR / PA tool | `Qwen3-4B` (non-thinking) | off-the-shelf rewriter |
 
 ## Quick Start — Run the Orchestrator
 
-The orchestrator is released at [🤗 `GAIR/DataOrchestra`](https://huggingface.co/GAIR/DataOrchestra). Given one chunk of pretraining text, it emits a compact JSON **plan** — whether to `drop` / `untouch` / `clean` the chunk, and, when cleaning, which of NP / SR / PA to apply (plus a chunk-specific instruction for each rewriting stage).
+The orchestrator is released at [🤗 `DataOrchestra/Orchestrator`](https://huggingface.co/DataOrchestra/Orchestrator). Given one chunk of pretraining text, it emits a compact JSON **plan** — whether to `drop` / `untouch` / `clean` the chunk, and, when cleaning, which of NP / SR / PA to apply (plus a chunk-specific instruction for each rewriting stage).
 
 The wire format is exactly what the model was fine-tuned on (see `inference/student/prompts/orchestrator.py`): a one-line system prompt and the raw chunk wrapped in `[DOC]` / `[/DOC]`.
 
@@ -107,7 +107,7 @@ The wire format is exactly what the model was fine-tuned on (see `inference/stud
 import json
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-MODEL = "GAIR/DataOrchestra"
+MODEL = "DataOrchestra/Orchestrator"
 tokenizer = AutoTokenizer.from_pretrained(MODEL)
 model = AutoModelForCausalLM.from_pretrained(MODEL, torch_dtype="auto", device_map="auto")
 
@@ -279,6 +279,6 @@ If you find this work useful, please cite:
   title   = {DataOrchestra: Learning to Orchestrate Per-Example Curation of Pretraining Data},
   author  = {Huang, Zhen and Wang, Yikun and Xia, Shijie and Liu, Pengfei},
   year    = {2026},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX}
+  journal = {arXiv preprint arXiv:2607.24717}
 }
 ```
